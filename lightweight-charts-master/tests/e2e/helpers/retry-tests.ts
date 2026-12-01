@@ -1,0 +1,16 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+type TestFn = () => void | Promise<void>;
+export async function retryTest(retries: number, fn: TestFn): Promise<void> {
+	for (let i = 0; i <= retries; i++) {
+		try {
+			await fn();
+			return;
+		} catch (err) {
+			if (i === retries) {
+				console.log('Test failed after retries');
+				throw err;
+			}
+			console.log(`Retrying test... (${i + 1}/${retries})`);
+		}
+	}
+}
